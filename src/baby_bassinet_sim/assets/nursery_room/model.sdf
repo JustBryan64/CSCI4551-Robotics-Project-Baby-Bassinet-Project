@@ -1,20 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<sdf version="1.6">
+<sdf version="1.8">
   <model name="nursery_room">
     <static>true</static>
     <link name="link">
-      <visual name="back_visual">
-        <pose>0 4 1.25 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>8 0.12 2.5</size>
-          </box>
-        </geometry>
-        <material>
-          <ambient>0.80 0.87 0.88 1</ambient>
-          <diffuse>0.80 0.87 0.88 1</diffuse>
-        </material>
-      </visual>
       <collision name="back_collision">
         <pose>0 4 1.25 0 0 0</pose>
         <geometry>
@@ -31,18 +19,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="left_visual">
-        <pose>-4 0 1.25 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>0.12 8 2.5</size>
-          </box>
-        </geometry>
-        <material>
-          <ambient>0.80 0.87 0.88 1</ambient>
-          <diffuse>0.80 0.87 0.88 1</diffuse>
-        </material>
-      </visual>
       <collision name="left_collision">
         <pose>-4 0 1.25 0 0 0</pose>
         <geometry>
@@ -59,18 +35,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="right_visual">
-        <pose>4 0 1.25 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>0.12 8 2.5</size>
-          </box>
-        </geometry>
-        <material>
-          <ambient>0.80 0.87 0.88 1</ambient>
-          <diffuse>0.80 0.87 0.88 1</diffuse>
-        </material>
-      </visual>
       <collision name="right_collision">
         <pose>4 0 1.25 0 0 0</pose>
         <geometry>
@@ -87,6 +51,222 @@
           </friction>
         </surface>
       </collision>
+      <visual name="back_0">
+        <pose>-3 4 1.25 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="left_0">
+        <pose>-4 -3 1.25 0 0 1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="right_0">
+        <pose>4 -3 1.25 0 0 -1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="back_1">
+        <pose>-1 4 1.25 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="left_1">
+        <pose>-4 -1 1.25 0 0 1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="right_1">
+        <pose>4 -1 1.25 0 0 -1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="back_2">
+        <pose>1 4 1.25 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="left_2">
+        <pose>-4 1 1.25 0 0 1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="right_2">
+        <pose>4 1 1.25 0 0 -1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="back_3">
+        <pose>3 4 1.25 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="left_3">
+        <pose>-4 3 1.25 0 0 1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="right_3">
+        <pose>4 3 1.25 0 0 -1.5707963268</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nursery_room/meshes/room.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://nursery_room/meshes/albedo_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>0.9</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
     </link>
   </model>
 </sdf>

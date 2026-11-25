@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<sdf version="1.6">
+<sdf version="1.8">
   <model name="toy_teddy">
     <static>false</static>
     <link name="link">
@@ -15,18 +15,6 @@
           <iyz>0</iyz>
         </inertia>
       </inertial>
-      <visual name="body_visual">
-        <pose>0 0 0.13 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.075</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="body_collision">
         <pose>0 0 0.13 0 0 0</pose>
         <geometry>
@@ -43,18 +31,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="head_visual">
-        <pose>0 0 0.24 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.06</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="head_collision">
         <pose>0 0 0.24 0 0 0</pose>
         <geometry>
@@ -71,18 +47,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="ear_l_visual">
-        <pose>-0.048 0 0.285 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.025</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="ear_l_collision">
         <pose>-0.048 0 0.285 0 0 0</pose>
         <geometry>
@@ -99,18 +63,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="ear_r_visual">
-        <pose>0.048 0 0.285 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.025</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="ear_r_collision">
         <pose>0.048 0 0.285 0 0 0</pose>
         <geometry>
@@ -127,18 +79,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="foot_l_visual">
-        <pose>-0.05 -0.02 0.035 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.035</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="foot_l_collision">
         <pose>-0.05 -0.02 0.035 0 0 0</pose>
         <geometry>
@@ -155,18 +95,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="foot_r_visual">
-        <pose>0.05 -0.02 0.035 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.035</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="foot_r_collision">
         <pose>0.05 -0.02 0.035 0 0 0</pose>
         <geometry>
@@ -183,18 +111,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="arm_l_visual">
-        <pose>-0.085 0 0.15 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.03</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="arm_l_collision">
         <pose>-0.085 0 0.15 0 0 0</pose>
         <geometry>
@@ -211,18 +127,6 @@
           </friction>
         </surface>
       </collision>
-      <visual name="arm_r_visual">
-        <pose>0.085 0 0.15 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.03</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.58 0.32 0.15 1</ambient>
-          <diffuse>0.58 0.32 0.15 1</diffuse>
-        </material>
-      </visual>
       <collision name="arm_r_collision">
         <pose>0.085 0 0.15 0 0 0</pose>
         <geometry>
@@ -239,29 +143,12 @@
           </friction>
         </surface>
       </collision>
-      <visual name="eye_-0.022_visual">
-        <pose>-0.022 -0.055 0.25 0 0 0</pose>
+      <visual name="teddy_visual">
         <geometry>
-          <sphere>
-            <radius>0.007</radius>
-          </sphere>
+          <mesh>
+            <uri>model://toy_teddy/meshes/teddy.obj</uri>
+          </mesh>
         </geometry>
-        <material>
-          <ambient>0.04 0.04 0.04 1</ambient>
-          <diffuse>0.04 0.04 0.04 1</diffuse>
-        </material>
-      </visual>
-      <visual name="eye_0.022_visual">
-        <pose>0.022 -0.055 0.25 0 0 0</pose>
-        <geometry>
-          <sphere>
-            <radius>0.007</radius>
-          </sphere>
-        </geometry>
-        <material>
-          <ambient>0.04 0.04 0.04 1</ambient>
-          <diffuse>0.04 0.04 0.04 1</diffuse>
-        </material>
       </visual>
     </link>
   </model>

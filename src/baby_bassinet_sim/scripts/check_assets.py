@@ -45,6 +45,14 @@ def check_assets():
             references += 1
             if path.suffix == '.obj':
                 lines = path.read_text().splitlines()
+                for line in lines:
+                    if line.startswith('mtllib '):
+                        library = path.with_name(line.partition(' ')[2])
+                        assert library.is_file(), library
+                        for material_line in library.read_text().splitlines():
+                            if material_line.startswith('map_Kd '):
+                                texture = library.with_name(material_line.partition(' ')[2])
+                                assert texture.is_file(), texture
                 vertices = [line for line in lines if line.startswith('v ')]
                 faces = [line for line in lines if line.startswith('f ')]
                 coordinates = [line for line in lines if line.startswith('vt ')]

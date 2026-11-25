@@ -1,0 +1,10 @@
+newmtl material_0
+Ka 0.79 0.33 0.13
+Kd 0.79 0.33 0.13
+Ks 0.04 0.04 0.04
+illum 2
+newmtl material_1
+Ka 0.43 0.18 0.07
+Kd 0.43 0.18 0.07
+Ks 0.04 0.04 0.04
+illum 2

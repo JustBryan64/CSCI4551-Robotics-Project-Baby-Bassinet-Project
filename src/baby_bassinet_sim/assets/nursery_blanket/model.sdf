@@ -1,28 +1,23 @@
 <?xml version='1.0' encoding='utf-8'?>
-<sdf version="1.6">
+<sdf version="1.8">
   <model name="nursery_blanket">
     <static>true</static>
     <link name="link">
-      <visual name="folds_visual">
-        <pose>0 0 0 0 0 0</pose>
+      <collision name="blanket_collision">
+        <pose>0 0 .0225 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>.42 .62 .045</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="blanket_visual">
         <geometry>
           <mesh>
             <uri>model://nursery_blanket/meshes/blanket.obj</uri>
           </mesh>
         </geometry>
-        <material>
-          <ambient>0.65 0.36 0.76 1</ambient>
-          <diffuse>0.65 0.36 0.76 1</diffuse>
-        </material>
       </visual>
-      <collision name="blanket_collision">
-        <pose>0 0 0.015 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>.42 .62 .03</size>
-          </box>
-        </geometry>
-      </collision>
     </link>
   </model>
 </sdf>
