@@ -267,6 +267,196 @@
           </pbr>
         </material>
       </visual>
+
+      <!-- Floor and rug are visual overlays on the existing collision plane. -->
+      <visual name="bedroom_floor">
+        <pose>0 0 0.001 0 0 0</pose>
+        <geometry><box><size>7.88 7.88 0.002</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.72 0.53 0.33 1</ambient>
+          <diffuse>0.72 0.53 0.33 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="floor_board_1">
+        <pose>-3.2 0 0.0025 0 0 0</pose>
+        <geometry><box><size>0.54 7.88 0.001</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.81 0.65 0.46 1</ambient>
+          <diffuse>0.81 0.65 0.46 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="floor_board_2">
+        <pose>-1.92 0 0.0025 0 0 0</pose>
+        <geometry><box><size>0.54 7.88 0.001</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.81 0.65 0.46 1</ambient>
+          <diffuse>0.81 0.65 0.46 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="floor_board_3">
+        <pose>-0.64 0 0.0025 0 0 0</pose>
+        <geometry><box><size>0.54 7.88 0.001</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.81 0.65 0.46 1</ambient>
+          <diffuse>0.81 0.65 0.46 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="floor_board_4">
+        <pose>0.64 0 0.0025 0 0 0</pose>
+        <geometry><box><size>0.54 7.88 0.001</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.81 0.65 0.46 1</ambient>
+          <diffuse>0.81 0.65 0.46 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="floor_board_5">
+        <pose>1.92 0 0.0025 0 0 0</pose>
+        <geometry><box><size>0.54 7.88 0.001</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.81 0.65 0.46 1</ambient>
+          <diffuse>0.81 0.65 0.46 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="floor_board_6">
+        <pose>3.2 0 0.0025 0 0 0</pose>
+        <geometry><box><size>0.54 7.88 0.001</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.81 0.65 0.46 1</ambient>
+          <diffuse>0.81 0.65 0.46 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="rug_border">
+        <pose>1.65 -0.15 0.004 0 0 0</pose>
+        <geometry><box><size>3.1 2.25 0.002</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.94 0.89 0.78 1</ambient>
+          <diffuse>0.94 0.89 0.78 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="rug_center">
+        <pose>1.65 -0.15 0.006 0 0 0</pose>
+        <geometry><box><size>2.94 2.09 0.002</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.32 0.52 0.50 1</ambient>
+          <diffuse>0.32 0.52 0.50 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="bed_frame">
+        <pose>-2.62 2.57 0.16 0 0 0</pose>
+        <geometry><box><size>1.0 2.0 0.28</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.54 0.37 0.24 1</ambient>
+          <diffuse>0.54 0.37 0.24 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="headboard">
+        <pose>-2.62 3.55 0.44 0 0 0</pose>
+        <geometry><box><size>1.09 0.09 0.82</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.54 0.37 0.24 1</ambient>
+          <diffuse>0.54 0.37 0.24 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="mattress">
+        <pose>-2.62 2.52 0.36 0 0 0</pose>
+        <geometry><box><size>0.96 1.87 0.14</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.94 0.89 0.78 1</ambient>
+          <diffuse>0.94 0.89 0.78 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="quilt">
+        <pose>-2.62 2.25 0.435 0 0 0</pose>
+        <geometry><box><size>0.91 1.24 0.02</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.68 0.41 0.40 1</ambient>
+          <diffuse>0.68 0.41 0.40 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="pillow">
+        <pose>-2.62 3.23 0.46 0 0 0</pose>
+        <geometry><box><size>0.66 0.33 0.07</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.94 0.89 0.78 1</ambient>
+          <diffuse>0.94 0.89 0.78 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="window_frame">
+        <pose>0.95 3.9 1.63 0 0 0</pose>
+        <geometry><box><size>1.74 0.06 1.1</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.94 0.89 0.78 1</ambient>
+          <diffuse>0.94 0.89 0.78 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="window_left">
+        <pose>0.54 3.86 1.63 0 0 0</pose>
+        <geometry><box><size>0.76 0.02 0.94</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.58 0.76 0.83 1</ambient>
+          <diffuse>0.58 0.76 0.83 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="window_right">
+        <pose>1.36 3.86 1.63 0 0 0</pose>
+        <geometry><box><size>0.76 0.02 0.94</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.58 0.76 0.83 1</ambient>
+          <diffuse>0.58 0.76 0.83 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <visual name="window_sill">
+        <pose>0.95 3.84 1.07 0 0 0</pose>
+        <geometry><box><size>1.86 0.18 0.06</size></box></geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.54 0.37 0.24 1</ambient>
+          <diffuse>0.54 0.37 0.24 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+      <collision name="bed_collision">
+        <pose>-2.62 2.57 0.22 0 0 0</pose>
+        <geometry><box><size>1.0 2.05 0.44</size></box></geometry>
+      </collision>
+      <collision name="headboard_collision">
+        <pose>-2.62 3.55 0.44 0 0 0</pose>
+        <geometry><box><size>1.09 0.09 0.82</size></box></geometry>
+      </collision>
     </link>
   </model>
 </sdf>

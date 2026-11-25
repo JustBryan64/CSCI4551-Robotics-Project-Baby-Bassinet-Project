@@ -4,7 +4,7 @@
     <static>true</static>
     <link name="link">
       <visual name="baby_crib_visual">
-        <geometry><mesh><uri>model://nursery_crib/meshes/baby_crib.obj</uri></mesh></geometry>
+        <geometry><mesh><uri>model://nursery_crib/meshes/baby_crib_visual.obj</uri></mesh></geometry>
         <material>
           <ambient>1 1 1 1</ambient>
           <diffuse>1 1 1 1</diffuse>

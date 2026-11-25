@@ -19,6 +19,35 @@ contains an attribution file with details. See the
 [asset guide](src/baby_bassinet_sim/assets/README.md) for simulation behavior,
 dimensions, and launch commands.
 
+## Asset log
+
+### November 25, 2026
+
+The three most detailed render meshes were reduced from 100,196 to 22,799
+triangles combined. The lower triangle counts apply to both demo scenes.
+The crib's collision mesh is still the original. The blanket uses the same
+collision box and poses in the face-visible and face-covered scenes.
+
+| Model folder | Render triangles | Change |
+| --- | ---: | --- |
+| [nursery_baby](src/baby_bassinet_sim/assets/nursery_baby/ATTRIBUTION.md) | 13,000 | Reduced from 52,082; original texture retained |
+| [nursery_crib](src/baby_bassinet_sim/assets/nursery_crib/ATTRIBUTION.md) | 7,999 | Reduced from 28,840; original texture retained |
+| [nursery_blanket](src/baby_bassinet_sim/assets/nursery_blanket/ATTRIBUTION.md) | 1,800 | Reduced from 19,274; both materials retained |
+| [toy_teddy](src/baby_bassinet_sim/assets/toy_teddy/ATTRIBUTION.md) | 5,110 | Existing mesh |
+| [toy_block](src/baby_bassinet_sim/assets/toy_block/ATTRIBUTION.md) | 2,328 | Existing mesh, used twice per scene |
+| [nursery_chair](src/baby_bassinet_sim/assets/nursery_chair/ATTRIBUTION.md) | 376 | Existing mesh |
+| [toy_ball](src/baby_bassinet_sim/assets/toy_ball/ATTRIBUTION.md) | 192 | Existing mesh |
+| [nursery_basket](src/baby_bassinet_sim/assets/nursery_basket/ATTRIBUTION.md) | 156 | Existing mesh |
+| [obstacle_box](src/baby_bassinet_sim/assets/obstacle_box/ATTRIBUTION.md) | 120 | Existing mesh |
+| [nursery_room](src/baby_bassinet_sim/assets/nursery_room/ATTRIBUTION.md) | 10 per wall panel | Existing panels plus 18 original SDF boxes for the floor, rug, bed, and window |
+
+The floor and rug are visual overlays on the existing drive surface. The bed
+has simple box collisions and sits against the back wall. The window is
+decorative. These additions use solid colors and no extra downloads.
+
+Both scenes place the teddy bear and the second toy block on the crib
+mattress. The first block remains on the floor for the robot pickup test.
+
 ## Additional candidates
 
 These downloads are options for future scene variants and have not been imported.

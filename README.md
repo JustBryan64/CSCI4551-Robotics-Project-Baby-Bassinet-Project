@@ -1,30 +1,35 @@
 # CSCI 4551 Baby Bassinet
 
-Run the nursery demo on Ubuntu 24.04 with ROS 2 Jazzy, Gazebo Harmonic and the
-TurtleBot3 Waffle. The Git checkout is the ROS workspace. The nursery assets and
-textures ship with the package, so the demo needs no separate model downloads.
+This ROS 2 project runs a TurtleBot3 Waffle in a furnished nursery in Gazebo.
+The two scenes stage a clear view of the baby's face and a blanket covering it.
+A separate ROS demo generates simulated radar measurements for a breathing estimator.
 
-From the repository root, install the ROS dependencies and build the simulator:
+## Run the project
+
+Use Ubuntu 24.04, ROS 2 Jazzy, and Gazebo Harmonic. The Git checkout is the ROS
+workspace. Model files and textures are included in the repository.
+
+From the repository root, install the dependencies and build both packages:
 
 ```bash
+sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-rqt-graph
 source /opt/ros/jazzy/setup.bash
-sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2
-colcon build --symlink-install --packages-select baby_bassinet_sim
+colcon build --symlink-install --packages-select baby_bassinet_sim breathing_monitor
 source install/local_setup.bash
 ros2 launch baby_bassinet_sim project.launch.py
 ```
 
-The default scene leaves the baby's face visible. Stop the launch with
-**Ctrl+C** before running the covered scene:
+Stop Gazebo with **Ctrl+C** before starting the covered scene:
 
 ```bash
 ros2 launch baby_bassinet_sim project.launch.py world:=bassinet_obstructed.sdf
 ```
 
-Add `rviz:=true` to open RViz alongside Gazebo. To check the blanket placement,
-right-click `baby` in the Entity Tree and choose **Move To**. Then open **View
-Angle** from the three-dot plugin menu, choose **View from the top** and set
-the camera X position to `2.05`.
-See [asset sources and licenses](ASSETS.md) for credits and additional props.
-The [asset guide](src/baby_bassinet_sim/assets/README.md) describes the layout.
-`src/baby_bassinet_sim/worlds/`.
+Add `rviz:=true` to open RViz or `gui:=false` for a server-only run. In the
+Gazebo viewport, left-drag pans, Shift + left-drag orbits, and scrolling zooms.
+
+## Project guides
+
+- [Asset sources and change log](ASSETS.md) lists creators, licenses, triangle counts, and asset changes.
+- [Nursery layout and model behavior](src/baby_bassinet_sim/assets/README.md) explains placement, geometry, and collisions.
+- [Testing and VM performance](docs/TESTING.md) covers scene checks, robot topics, radar input modes, and the local engineering profile.

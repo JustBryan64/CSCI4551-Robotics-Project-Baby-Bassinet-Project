@@ -15,11 +15,12 @@ it with the package. No asset downloads are needed when launching the world.
 | `nursery_basket` | Open toy bin mesh | Static | 0.48 × 0.36 × 0.30 m |
 | `nursery_chair` | Lounge chair mesh | Static | 0.50 m wide and 0.77 m tall |
 | `obstacle_box` | Cardboard box mesh with box collision | Dynamic, 1.50 kg | 0.35 × 0.30 × 0.30 m; origin at center |
-| `nursery_room` | Tiled wall meshes with open front | Static | 8 × 8 m interior area; walls 2.50 m tall |
+| `nursery_room` | Tiled wall meshes and SDF bedroom props | Static | 8 × 8 m interior area; walls 2.50 m tall |
 
-The baby and crib use Sketchfab models. The other visible models come from Poly
-Pizza, including Kenney's furniture and modular wall pieces. Each asset folder
-has an `ATTRIBUTION.md` with the creator, source and license. The meshes and
+The baby and crib use Sketchfab models. The blanket, toys, furniture, and
+wall meshes come from Poly Pizza. The floor, rug, bed, and window use
+original SDF shapes. See [ASSETS.md](../../../ASSETS.md) for creator credits,
+licenses, and triangle counts. The meshes and
 materials are checked in so the scene runs without downloading models.
 
 The imported baby uses a static pose, the blanket is a rigid prop and the crib
@@ -38,10 +39,11 @@ ros2 launch baby_bassinet_sim project.launch.py rviz:=true
 ```
 
 The default scene leaves the baby's face visible and places the blanket at the
-foot of the mattress. The crib is centered at `(2, 0)`. The ball and blocks sit
-to the side of the robot's approach from near `(0, 0)`, with the alphabet block
-at `(1.15, -0.72)` available for the pickup demo. The room is open on the negative
-Y side.
+foot of the mattress. The crib is centered at `(2, 0)`. The teddy bear and
+second block sit on the mattress. The ball and the block at `(1.15, -0.72)`
+are on the floor near the robot's approach from `(0, 0)`. The room is open
+on the negative Y side. The floor and rug are visuals over the existing
+ground collision. The bed uses box collisions against the back wall.
 
 For the face-obstruction demo, stop the first launch and start this one:
 
