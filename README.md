@@ -25,6 +25,6 @@ Add `rviz:=true` to open RViz alongside Gazebo. To check the blanket placement,
 right-click `baby` in the Entity Tree and choose **Move To**. Then open **View
 Angle** from the three-dot plugin menu, choose **View from the top** and set
 the camera X position to `2.05`.
-See the [asset guide](src/baby_bassinet_sim/assets/README.md) for the layout
-and model credits. The runnable worlds are inside the ROS package under
+See [asset sources and licenses](ASSETS.md) for credits and additional props.
+The [asset guide](src/baby_bassinet_sim/assets/README.md) describes the layout.
 `src/baby_bassinet_sim/worlds/`.

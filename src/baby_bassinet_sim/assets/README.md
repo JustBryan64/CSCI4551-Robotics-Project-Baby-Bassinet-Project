@@ -65,6 +65,7 @@ For an SDF parser and runtime check inside the VM, from the package directory:
 
 ```bash
 export GZ_SIM_RESOURCE_PATH="$PWD/assets:${GZ_SIM_RESOURCE_PATH:-}"
+export SDF_PATH="$PWD/assets:${SDF_PATH:-}"
 for model in assets/*/model.sdf; do gz sdf -k "$model" || break; done
 gz sdf -k worlds/bassinet.sdf
 gz sdf -k worlds/bassinet_obstructed.sdf
