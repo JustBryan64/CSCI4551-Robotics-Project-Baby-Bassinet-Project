@@ -1,0 +1,81 @@
+# Nursery assets
+
+These local models use SDF, meters, kilograms and a Z-up coordinate system.
+The launch file adds this directory to `GZ_SIM_RESOURCE_PATH`, and CMake installs
+it with the package. No asset downloads are needed when launching the world.
+
+| Model folder | Geometry | Behavior | Dimensions / reference |
+| --- | --- | --- | --- |
+| `nursery_crib` | Textured OBJ with mesh collision | Static | 1.40 × 0.80 × 1.15 m, mattress top at about 0.48 m |
+| `nursery_baby` | Textured OBJ with simple collision shapes | Static | 0.55 m long, origin on mattress |
+| `nursery_blanket` | Folded OBJ visual, thin box collision | Static rigid prop | 0.42 × 0.62 m; origin on mattress |
+| `toy_ball` | Sphere | Dynamic, 0.10 kg | Radius 0.07 m; origin at center |
+| `toy_block` | Box | Dynamic, 0.08 kg | 0.08 m cube; origin at center |
+| `toy_teddy` | Compound spheres | Dynamic, 0.20 kg | About 0.30 m tall; origin at feet |
+| `nursery_basket` | Base and four walls | Static | 0.48 × 0.36 × 0.30 m |
+| `nursery_chair` | Seat, back and four legs | Static | 0.50 m wide; seat top at 0.50 m |
+| `obstacle_box` | Box | Dynamic, 1.50 kg | 0.35 × 0.30 × 0.30 m; origin at center |
+| `nursery_room` | Three walls with open front | Static | 8 × 8 m interior area; walls 2.50 m tall |
+
+The crib and baby use the downloaded Sketchfab models. The blanket mesh, toys,
+basket, chair, box and walls were made for this project. The imported baby uses
+a static pose, the blanket is a rigid prop and the crib is fixed.
+
+- [Baby model credits](nursery_baby/ATTRIBUTION.md)
+- [Crib model credits](nursery_crib/ATTRIBUTION.md)
+
+The imports use the original base color textures. The OBJ conversion sets the
+dimensions in meters and places the baby face up for the overhead demo.
+
+## Build and run inside the Ubuntu VM
+
+From the ROS workspace root containing this package under `src/`:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select baby_bassinet_sim
+source install/local_setup.bash
+ros2 launch baby_bassinet_sim project.launch.py rviz:=true
+```
+
+The default scene leaves the baby's face visible and places the blanket at the
+foot of the mattress. The crib is centered at `(2, 0)`. The ball and blocks sit
+to the side of the robot's approach from near `(0, 0)`, with the yellow block
+at `(1.15, -0.72)` available for the pickup demo. The room is open on the negative
+Y side.
+
+For the face-obstruction demo, stop the first launch and start this one:
+
+```bash
+ros2 launch baby_bassinet_sim project.launch.py world:=bassinet_obstructed.sdf
+```
+
+Both worlds are named `empty` so the existing TurtleBot spawn uses the same world
+name. They share the same assets and placements apart from the blanket. Use an
+overhead Gazebo view to compare the baby's face in both runs. The covered pose
+stages a fixed blanket over the face for visual testing. Apply layout changes
+to both world files to keep the two setups comparable.
+
+For a structural check without ROS or Gazebo:
+
+```bash
+python3 scripts/check_assets.py
+```
+
+For an SDF parser and runtime check inside the VM, from the package directory:
+
+```bash
+export GZ_SIM_RESOURCE_PATH="$PWD/assets:${GZ_SIM_RESOURCE_PATH:-}"
+for model in assets/*/model.sdf; do gz sdf -k "$model" || break; done
+gz sdf -k worlds/bassinet.sdf
+gz sdf -k worlds/bassinet_obstructed.sdf
+gz sim -r -s -v 3 worlds/bassinet.sdf
+```
+
+Stop the headless simulation with Ctrl+C. Also run the ROS launch command with
+the GUI to check mesh rendering and confirm that dropped props settle and the
+robot collides with obstacles. These runtime checks require Gazebo Harmonic;
+the structural checker alone does not prove runtime compatibility.
+
+Resource layout follows the official [Gazebo resource lookup documentation](https://gazebosim.org/api/sim/8/resources.html)
+and [Harmonic SDF world guide](https://gazebosim.org/docs/harmonic/sdf_worlds/).
