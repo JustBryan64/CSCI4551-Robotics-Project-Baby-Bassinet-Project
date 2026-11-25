@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+root=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+desktop=$(xdg-user-dir DESKTOP 2>/dev/null || printf '%s/Desktop\n' "$HOME")
+mkdir -p "$desktop"
+
+python3 - "$root/scripts/bassinet" "$desktop" <<'PY'
+from pathlib import Path
+import sys
+
+launcher, desktop = map(Path, sys.argv[1:])
+escaped = launcher.as_posix().replace("%", "%%")
+for character in ("\\", '"', "$", "`"):
+    escaped = escaped.replace(character, "\\\\" + character)
+
+for scene, label in (("face-visible", "Face Visible"), ("face-covered", "Face Covered")):
+    shortcut = desktop / f"bassinet-{scene}.desktop"
+    shortcut.write_text(
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        f"Name=Bassinet - {label}\n"
+        f'Exec="{escaped}" {scene} --engineering\n'
+        "Icon=applications-science\n"
+        "Terminal=true\n"
+    )
+    shortcut.chmod(0o755)
+    print(shortcut)
+PY
+printf 'On Ubuntu, right-click each shortcut and choose Allow Launching if prompted.\n'

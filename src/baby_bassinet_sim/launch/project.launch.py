@@ -30,6 +30,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true', description='Open Gazebo GUI'),
         DeclareLaunchArgument('rviz', default_value='false', description='Open RViz'),
+        DeclareLaunchArgument('gui_args', default_value='', description='Extra Gazebo GUI arguments'),
         DeclareLaunchArgument(
             'world',
             default_value='bassinet.sdf',
@@ -43,7 +44,9 @@ def generate_launch_description():
             'gz_args': ['-r -s -v2 "', world, '"'],
             'on_exit_shutdown': 'true',
         }.items()),
-        include(gazebo, 'gz_sim.launch.py', {'gz_args': '-g -v2'}.items(),
+        include(gazebo, 'gz_sim.launch.py', {
+            'gz_args': ['-g -v2 ', LaunchConfiguration('gui_args')],
+        }.items(),
                 condition=IfCondition(LaunchConfiguration('gui'))),
         include(turtlebot, 'robot_state_publisher.launch.py', {'use_sim_time': 'true'}.items()),
         include(turtlebot, 'spawn_turtlebot3.launch.py'),

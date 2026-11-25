@@ -27,16 +27,7 @@ The imported baby uses a static pose, the blanket is a rigid prop and the crib
 is fixed. Simple collision shapes give the rolling and pickup props predictable
 physics. The original Gazebo entity names stay the same for ROS integrations.
 
-## Build and run inside the Ubuntu VM
-
-From the ROS workspace root containing this package under `src/`:
-
-```bash
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --packages-select baby_bassinet_sim
-source install/local_setup.bash
-ros2 launch baby_bassinet_sim project.launch.py rviz:=true
-```
+## Scene layout
 
 The default scene leaves the baby's face visible and places the blanket at the
 foot of the mattress. The crib is centered at `(2, 0)`. The teddy bear and
@@ -45,39 +36,13 @@ are on the floor near the robot's approach from `(0, 0)`. The room is open
 on the negative Y side. The floor and rug are visuals over the existing
 ground collision. The bed uses box collisions against the back wall.
 
-For the face-obstruction demo, stop the first launch and start this one:
+Both worlds are named `empty` so the TurtleBot launch can use the same world
+name. The covered scene moves the blanket over the baby's face. Apply layout
+changes to both world files to keep the setups comparable.
 
-```bash
-ros2 launch baby_bassinet_sim project.launch.py world:=bassinet_obstructed.sdf
-```
-
-Both worlds are named `empty` so the existing TurtleBot spawn uses the same world
-name. They share the same assets and placements apart from the blanket. Use an
-overhead Gazebo view to compare the baby's face in both runs. The covered pose
-stages a fixed blanket over the face for visual testing. Apply layout changes
-to both world files to keep the two setups comparable.
-
-For a structural check without ROS or Gazebo:
-
-```bash
-python3 scripts/check_assets.py
-```
-
-For an SDF parser and runtime check inside the VM, from the package directory:
-
-```bash
-export GZ_SIM_RESOURCE_PATH="$PWD/assets:${GZ_SIM_RESOURCE_PATH:-}"
-export SDF_PATH="$PWD/assets:${SDF_PATH:-}"
-for model in assets/*/model.sdf; do gz sdf -k "$model" || break; done
-gz sdf -k worlds/bassinet.sdf
-gz sdf -k worlds/bassinet_obstructed.sdf
-gz sim -r -s -v 3 worlds/bassinet.sdf
-```
-
-Stop the headless simulation with Ctrl+C. Also run the ROS launch command with
-the GUI to check mesh rendering and confirm that dropped props settle and the
-robot collides with obstacles. These runtime checks require Gazebo Harmonic;
-the structural checker alone does not prove runtime compatibility.
+The [main README](../../../README.md#choose-a-gazebo-test-scene) has launch
+commands. The [testing guide](../../../docs/TESTING.md) explains how to check
+the layout, assets, and sensors.
 
 Resource layout follows the official [Gazebo resource lookup documentation](https://gazebosim.org/api/sim/8/resources.html)
 and [Harmonic SDF world guide](https://gazebosim.org/docs/harmonic/sdf_worlds/).

@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+usage() {
+  cat <<'HELP'
+Usage: scripts/bassinet COMMAND [OPTIONS]
+
+  build                         Build both ROS packages
+  check                         Validate local assets and both SDF worlds
+  face-visible [--engineering]  Start Gazebo with the baby's face visible
+  face-covered [--engineering]  Start Gazebo with the face covered
+  radar                         Start the separate simulated radar demo
+
+Add ROS launch arguments after the scene and any --engineering flag.
+Example: scripts/bassinet face-covered --engineering rviz:=true
+HELP
+}
+
+command=${1:-help}
+case "$command" in
+  help|-h|--help) usage; exit 0 ;;
+  build|check|radar|face-visible|face-covered) shift ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+if [[ ! -r /opt/ros/jazzy/setup.bash ]]; then
+  printf 'Install ROS 2 Jazzy first. See README.md.\n' >&2
+  exit 1
+fi
+source /opt/ros/jazzy/setup.bash
+
+case "$command" in
+  build)
+    exec colcon build --base-paths src --symlink-install \
+      --packages-select baby_bassinet_sim breathing_monitor "$@"
+    ;;
+  check)
+    python3 src/baby_bassinet_sim/scripts/check_assets.py
+    package="$PWD/src/baby_bassinet_sim"
+    export SDF_PATH="$package/assets:${SDF_PATH:-}"
+    for file in "$package"/assets/*/model.sdf "$package"/worlds/*.sdf; do
+      gz sdf -k "$file"
+    done
+    exit
+    ;;
+esac
+
+if [[ ! -r install/local_setup.bash ]]; then
+  printf 'Build the workspace first with scripts/bassinet build.\n' >&2
+  exit 1
+fi
+source install/local_setup.bash
+if [[ "$command" == radar ]]; then
+  exec ros2 launch breathing_monitor breathing_launch.py "$@"
+fi
+
+world=bassinet.sdf
+if [[ "$command" == face-covered ]]; then
+  world=bassinet_obstructed.sdf
+fi
+if [[ "${1:-}" != --engineering ]]; then
+  exec ros2 launch baby_bassinet_sim project.launch.py "world:=$world" "$@"
+fi
+
+shift
+profile=$(mktemp -d)
+trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$profile"' EXIT
+python3 scripts/prepare_engineering.py "$profile"
+export AMENT_PREFIX_PATH="$profile:${AMENT_PREFIX_PATH:-}"
+ros2 launch baby_bassinet_sim project.launch.py "world:=$world" \
+  "gui_args:=--gui-config \"$profile/gui.config\"" "$@"
