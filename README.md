@@ -16,16 +16,32 @@ sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo ros-
 source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install --packages-select baby_bassinet_sim breathing_monitor
 source install/local_setup.bash
-ros2 launch baby_bassinet_sim project.launch.py
 ```
 
-Stop Gazebo with **Ctrl+C** before starting the covered scene:
+## Choose a Gazebo test scene
+
+Both scenes are included when you pull the repository. Run one at a time from
+the sourced workspace and press **Ctrl+C** to stop before switching.
+
+### Face Visible
+
+The blanket is at the foot of the mattress, leaving the baby's face visible.
+This is the default scene.
+
+```bash
+ros2 launch baby_bassinet_sim project.launch.py world:=bassinet.sdf
+```
+
+### Face Covered
+
+The blanket is positioned over the baby's face for the obstruction test.
 
 ```bash
 ros2 launch baby_bassinet_sim project.launch.py world:=bassinet_obstructed.sdf
 ```
 
-Add `rviz:=true` to open RViz or `gui:=false` for a server-only run. In the
+The bedroom, crib, toys, and robot setup are the same in both tests. Add
+`rviz:=true` to open RViz or `gui:=false` for a server-only run. In the
 Gazebo viewport, left-drag pans, Shift + left-drag orbits, and scrolling zooms.
 
 ## Project guides
