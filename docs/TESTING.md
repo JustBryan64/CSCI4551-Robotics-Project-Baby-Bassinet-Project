@@ -3,6 +3,33 @@
 Build and source the workspace as described in the [main README](../README.md).
 Run these commands from the repository root.
 
+## Run the same scenes on another machine
+
+Both world files, the furnished bedroom, the toys in the crib, and all model
+meshes and textures are included in the repository. Teammates who pull the same
+commit and rebuild can run either scene. From a checkout on `main` with the
+[README dependencies](../README.md#run-the-project) installed:
+
+```bash
+git pull --ff-only origin main
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select baby_bassinet_sim breathing_monitor
+source install/local_setup.bash
+ros2 launch baby_bassinet_sim project.launch.py
+```
+
+The command above starts **Face Visible**. Stop it with **Ctrl+C** before
+starting **Face Covered**:
+
+```bash
+ros2 launch baby_bassinet_sim project.launch.py world:=bassinet_obstructed.sdf
+```
+
+Both launches use the same bedroom, crib, toys, and robot setup. The world files
+differ in the blanket placement. The UTM desktop shortcuts, reduced robot camera
+resolution, shadow settings, and viewport settings are local to Ismail's VM.
+Teammates use the regular ROS launch commands and their own display settings.
+
 ## Check the worlds and assets
 
 ```bash
