@@ -5,11 +5,12 @@ usage() {
   cat <<'HELP'
 Usage: scripts/bassinet COMMAND [OPTIONS]
 
-  build                         Build both ROS packages
+  build                         Build the project packages (and the arm, if present)
   check                         Validate local assets and both SDF worlds
   face-visible [--engineering]  Start Gazebo with the baby's face visible
   face-covered [--engineering]  Start Gazebo with the face covered
   radar                         Start the separate simulated radar demo
+  arm                           Start the OpenMANIPULATOR-X arm alone in its own world
 
 Add ROS launch arguments after the scene and any --engineering flag.
 Example: scripts/bassinet face-covered --engineering rviz:=true
@@ -19,7 +20,7 @@ HELP
 command=${1:-help}
 case "$command" in
   help|-h|--help) usage; exit 0 ;;
-  build|check|radar|face-visible|face-covered) shift ;;
+  build|check|radar|arm|face-visible|face-covered) shift ;;
   *) usage >&2; exit 2 ;;
 esac
 
@@ -32,8 +33,12 @@ source /opt/ros/jazzy/setup.bash
 
 case "$command" in
   build)
+    packages=(baby_bassinet_sim breathing_monitor)
+    if [[ -d src/open_manipulator/open_manipulator_bringup ]]; then
+      packages+=(open_manipulator_bringup)
+    fi
     exec colcon build --base-paths src --symlink-install \
-      --packages-select baby_bassinet_sim breathing_monitor "$@"
+      --packages-up-to "${packages[@]}" "$@"
     ;;
   check)
     python3 src/baby_bassinet_sim/scripts/check_assets.py
@@ -51,6 +56,9 @@ if [[ ! -r install/local_setup.bash ]]; then
   exit 1
 fi
 source install/local_setup.bash
+if [[ "$command" == arm ]]; then
+  exec ros2 launch open_manipulator_bringup open_manipulator_x_gazebo.launch.py "$@"
+fi
 if [[ "$command" == radar ]]; then
   exec ros2 launch breathing_monitor breathing_launch.py "$@"
 fi
