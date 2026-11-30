@@ -57,3 +57,8 @@ These downloads are options for future scene variants and have not been imported
 | Rubber duck | [Rubber Duck](https://poly.pizza/m/oH3dEdlDpB), CreativeTrio | CC0, glTF or FBX |
 | Baby bottle | [Baby Bottle](https://poly.pizza/m/JfV0hnRyAt), MiniPoly | CC0, glTF or FBX |
 | Alternate blanket | [Throw Blanket Folded](https://3dassets.dev/assets/bedroom-and-living-room-furniture-throw-blanket-folded-b8e51506), 3D Assets | CC0, GLB, AI-generated |
+
+## Robot arm
+
+- OpenMANIPULATOR-X description and bringup packages: ROBOTIS, [ROBOTIS-GIT/open_manipulator](https://github.com/ROBOTIS-GIT/open_manipulator) (`jazzy` branch), Apache License 2.0. Included as a Git submodule at `src/open_manipulator`.
+- Changes made at launch time (the submodule itself is not modified): joint effort limits are lowered, the arm runs in the `/arm` namespace, and the model is uniformly scaled and mounted on the crib's foot rail (`src/baby_bassinet_sim/launch/arm.launch.py`).
