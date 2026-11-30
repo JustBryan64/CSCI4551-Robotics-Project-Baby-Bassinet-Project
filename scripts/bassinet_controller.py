@@ -190,10 +190,30 @@ def drop_object():
     ).start()
 
 
+radar_mode_publisher = node.create_publisher(String, "/radar_sim/mode", 10)
+breathing_stopped = False
+
+
+def toggle_breathing():
+    global breathing_stopped
+    breathing_stopped = not breathing_stopped
+
+    message = String()
+    message.data = "apnea" if breathing_stopped else "normal"
+    radar_mode_publisher.publish(message)
+
+    if breathing_stopped:
+        breathing_button.config(text="Resume Breathing")
+        update_status("Breathing stopped", "red")
+    else:
+        breathing_button.config(text="Stop Breathing")
+        update_status("Breathing resumed", "green")
+
+
 # APPLICATION WINDOW
 root = tk.Tk()
 root.title("Baby Bassinet Controls")
-root.geometry("440x440")
+root.geometry("440x500")
 
 title = tk.Label(
     root,
@@ -228,6 +248,15 @@ drop_button = tk.Button(
     command=drop_object
 )
 drop_button.pack(pady=8)
+
+breathing_button = tk.Button(
+    root,
+    text="Stop Breathing",
+    font=("Arial", 14),
+    width=24,
+    command=toggle_breathing
+)
+breathing_button.pack(pady=8)
 
 clear_button = tk.Button(
     root,
