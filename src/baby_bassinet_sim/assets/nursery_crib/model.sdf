@@ -20,6 +20,15 @@
       <collision name="crib_collision">
         <geometry><mesh><uri>model://nursery_crib/meshes/baby_crib.obj</uri></mesh></geometry>
       </collision>
-    </link>
+<collision name="mattress_collision">
+  <pose>0 0 0.445 0 0 0</pose>
+  <geometry>
+    <box>
+      <size>1.10 0.60 0.05</size>
+    </box>
+  </geometry>
+</collision>   
+ </link>
   </model>
 </sdf>
+
