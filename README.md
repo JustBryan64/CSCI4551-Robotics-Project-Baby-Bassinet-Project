@@ -2,6 +2,14 @@
 
 This ROS 2 project runs a TurtleBot3 Waffle and an OpenMANIPULATOR-X arm in a furnished nursery in Gazebo. Two scenes stage the baby's face visible or covered by a blanket. The arm is mounted on the crib's foot rail. A separate ROS demo generates synthetic radar measurements for a breathing estimator.
 
+## ROS 2 architecture
+
+The diagram shows the final sprint design. Dashed connections are planned.
+
+![Baby Bassinet ROS 2 architecture showing sensors, alerts, manual controls, and arm pickup](docs/diagrams/bassinet_rqt.svg)
+
+[Editable Excalidraw source](docs/diagrams/bassinet_rqt.excalidraw)
+
 ## Quick start
 
 Use Ubuntu 24.04 (or WSL2 with Ubuntu 24.04) with ROS 2 Jazzy installed. Gazebo Harmonic, the TurtleBot packages and the arm's control packages can be installed with APT. The Git checkout is the ROS workspace, and it includes all of the nursery models and textures. The arm's source comes from a Git submodule, so clone with submodules:

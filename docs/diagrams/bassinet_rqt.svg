@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1820 925" width="1820" height="925" role="img" aria-labelledby="title desc"><title id="title">Baby Bassinet ROS 2 node graph</title><desc id="desc">A planned rqt_graph view. Ovals are nodes, rectangles are topics, arrows run from publisher to topic to subscriber.</desc><rect x="0" y="66" width="1820" height="925" fill="#fff"/>
+<polyline points="268,214 328,214" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="328,214 317.0,218.0 317.0,210.0" fill="#1e1e1e"/>
+<polyline points="538,214 592,214" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="592,214 581.0,218.0 581.0,210.0" fill="#1e1e1e"/>
+<polyline points="804,214 854,214" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="854,214 843.0,218.0 843.0,210.0" fill="#1e1e1e"/>
+<polyline points="1084,214 1120,214 1120,311 1168,311" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1168,311 1157.0,315.0 1157.0,307.0" fill="#1e1e1e"/>
+<polyline points="804,328 854,328" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="854,328 843.0,332.0 843.0,324.0" fill="#1e1e1e"/>
+<polyline points="1084,328 1098,328 1098,345 1168,345" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1168,345 1157.0,349.0 1157.0,341.0" fill="#1e1e1e"/>
+<polyline points="1380,328 1405,328 1405,240 1430,240" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1430,240 1419.0,244.0 1419.0,236.0" fill="#1e1e1e"/>
+<polyline points="1545,263 1545,283" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1545,283 1541.0,272.0 1549.0,272.0" fill="#1e1e1e"/>
+<polyline points="1380,432 1430,432" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1430,432 1419.0,436.0 1419.0,428.0" fill="#1e1e1e"/>
+<polyline points="1545,455 1545,479" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1545,479 1541.0,468.0 1549.0,468.0" fill="#1e1e1e"/>
+<polyline points="302,600 328,600" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="328,600 317.0,604.0 317.0,596.0" fill="#1e1e1e"/>
+<polyline points="443,577 443,528 1120,528 1120,382 1690,382 1690,317 1660,317" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1660,317 1671.0,313.0 1671.0,321.0" fill="#1e1e1e"/>
+<polyline points="268,328 312,328" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="312,328 301.0,332.0 301.0,324.0" fill="#1e1e1e"/>
+<polyline points="564,328 592,328" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="592,328 581.0,332.0 581.0,324.0" fill="#1e1e1e"/>
+<polyline points="162,553 162,479" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="162,479 166.0,490.0 158.0,490.0" fill="#1e1e1e"/>
+<polyline points="162,433 162,362" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="162,362 166.0,373.0 158.0,373.0" fill="#1e1e1e"/>
+<polyline points="162,647 162,685 698,685 698,634" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="698,634 702.0,645.0 694.0,645.0" fill="#1e1e1e"/>
+<polyline points="1545,547 1545,655" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1545,655 1541.0,644.0 1549.0,644.0" fill="#1e1e1e"/>
+<polyline points="1545,701 1545,763" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="1545,763 1541.0,752.0 1549.0,752.0" fill="#1e1e1e"/>
+<polyline points="1490,541 1295,620 1295,799 1256,799" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1256,799 1267.0,795.0 1267.0,803.0" fill="#1e1e1e"/>
+<polyline points="268,876 328,876" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+<polygon points="328,876 317.0,880.0 317.0,872.0" fill="#1e1e1e"/>
+<polyline points="1198,355 1198,370 1138,370 1138,513 1152,513" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1152,513 1141.0,517.0 1141.0,509.0" fill="#1e1e1e"/>
+<polyline points="1382,513 1430,513" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1430,513 1419.0,517.0 1419.0,509.0" fill="#1e1e1e"/>
+<ellipse cx="162" cy="214" rx="106" ry="34" fill="#e7f5ff" stroke="#1971c2" stroke-width="4"/>
+<text x="162" y="211" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/ros_gz_image</text>
+<text x="162" y="227.875" fill="#000000" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Gazebo camera → ROS 2</text>
+<rect x="328" y="191" width="210" height="46" fill="#f8f9fa" stroke="#1971c2" stroke-width="4"/>
+<text x="433" y="220" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/camera/image_raw</text>
+<ellipse cx="698" cy="214" rx="106" ry="34" fill="#fff3bf" stroke="#2f9e44" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="698" y="211" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/face_detection</text>
+<text x="698" y="227.875" fill="#000000" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Azzam, frame both scenes</text>
+<rect x="854" y="191" width="230" height="46" fill="#fff3bf" stroke="#2f9e44" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="969" y="219.625" fill="#000000" font-family="Menlo, monospace" font-size="15" text-anchor="middle">/bassinet/face_covered</text>
+<ellipse cx="698" cy="328" rx="106" ry="34" fill="#e7f5ff" stroke="#2f9e44" stroke-width="4"/>
+<text x="698" y="323.875" fill="#000000" font-family="Menlo, monospace" font-size="13" text-anchor="middle">/breathing_estimator</text>
+<text x="698" y="342.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Estimates breathing</text>
+<rect x="854" y="305" width="230" height="46" fill="#e7f5ff" stroke="#2f9e44" stroke-width="4"/>
+<text x="969" y="334" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/breathing/status</text>
+<ellipse cx="1266" cy="328" rx="114" ry="34" fill="#fff3bf" stroke="#1971c2" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="1266" y="324.625" fill="#000000" font-family="Menlo, monospace" font-size="15" text-anchor="middle">/bassinet_decision</text>
+<text x="1266" y="342.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Ismail, alerts + pickup gate</text>
+<rect x="1430" y="217" width="230" height="46" fill="#fff3bf" stroke="#1971c2" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="1545" y="246" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/bassinet/alert</text>
+<ellipse cx="1545" cy="317" rx="115" ry="34" fill="#e7f5ff" stroke="#c2255c" stroke-width="4"/>
+<text x="1545" y="314" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/alert_stub</text>
+<text x="1545" y="329.25" fill="#000000" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">David, manual + automatic</text>
+<rect x="1430" y="409" width="230" height="46" fill="#fff3bf" stroke="#6741d9" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="1545" y="437.25" fill="#000000" font-family="Menlo, monospace" font-size="14" text-anchor="middle">/bassinet/pickup_request</text>
+<ellipse cx="1545" cy="513" rx="115" ry="34" fill="#fff3bf" stroke="#6741d9" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="1545" y="510" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/arm_pickup</text>
+<text x="1545" y="527.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Bryan, approach / grip / lift</text>
+<ellipse cx="162" cy="600" rx="140" ry="47" fill="#e7f5ff" stroke="#c2255c" stroke-width="4"/>
+<text x="162" y="589" fill="#000000" font-family="Menlo, monospace" font-size="14" text-anchor="middle">/bassinet_button_controls</text>
+<text x="162" y="623" fill="#000000" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">David, Rock / Alert / Drop</text>
+<rect x="328" y="577" width="230" height="46" fill="#e7f5ff" stroke="#c2255c" stroke-width="4"/>
+<text x="443" y="605.625" fill="#000000" font-family="Menlo, monospace" font-size="15" text-anchor="middle">/bassinet/manual_alert</text>
+<ellipse cx="698" cy="600" rx="106" ry="34" fill="#e7f5ff" stroke="#1971c2" stroke-width="4"/>
+<text x="698" y="597" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">Gazebo world</text>
+<text x="698" y="614.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Crib and objects</text>
+<ellipse cx="162" cy="328" rx="106" ry="34" fill="#e7f5ff" stroke="#2f9e44" stroke-width="4"/>
+<text x="162" y="325" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/radar_sim</text>
+<text x="162" y="341.875" fill="#000000" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Simulated chest motion</text>
+<rect x="312" y="305" width="252" height="46" fill="#e7f5ff" stroke="#2f9e44" stroke-width="4"/>
+<text x="438" y="333.25" fill="#000000" font-family="Menlo, monospace" font-size="14" text-anchor="middle">/radar/chest_displacement</text>
+<rect x="56" y="433" width="212" height="46" fill="#e7f5ff" stroke="#c2255c" stroke-width="4"/>
+<text x="162" y="462" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/radar_sim/mode</text>
+<text x="430" y="673" fill="#000000" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">/world/empty/set_pose · Rock and Drop</text>
+<rect x="1345" y="655" width="400" height="46" fill="#e7f5ff" stroke="#6741d9" stroke-width="4"/>
+<text x="1545" y="684" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/arm/arm_controller/joint_trajectory</text>
+<ellipse cx="1545" cy="797" rx="145" ry="34" fill="#e7f5ff" stroke="#6741d9" stroke-width="4"/>
+<text x="1545" y="794" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/arm/arm_controller</text>
+<text x="1545" y="811.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Arm controller</text>
+<ellipse cx="1106" cy="799" rx="150" ry="34" fill="#e7f5ff" stroke="#6741d9" stroke-width="4"/>
+<text x="1106" y="796" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/arm/gripper_controller</text>
+<text x="1106" y="813.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">GripperCommand action</text>
+<text x="1090" y="740" fill="#000000" font-family="Menlo, monospace" font-size="14" text-anchor="middle">/arm/gripper_controller/gripper_cmd</text>
+<ellipse cx="162" cy="876" rx="106" ry="34" fill="#e7f5ff" stroke="#6741d9" stroke-width="4"/>
+<text x="162" y="872" fill="#000000" font-family="Menlo, monospace" font-size="15" text-anchor="middle">/ros_gz_bridge</text>
+<text x="162" y="890.25" fill="#000000" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Gazebo IMU → ROS 2</text>
+<rect x="328" y="853" width="230" height="46" fill="#e7f5ff" stroke="#6741d9" stroke-width="4"/>
+<text x="443" y="882" fill="#000000" font-family="Menlo, monospace" font-size="16" text-anchor="middle">/imu</text>
+<rect x="965" y="875" width="28" height="23" fill="#ffffff" stroke="#1971c2" stroke-width="4"/>
+<text x="1007" y="892" fill="#000000" font-family="Arial, sans-serif" font-size="18" text-anchor="start">Ismail</text>
+<rect x="1142" y="875" width="28" height="23" fill="#ffffff" stroke="#c2255c" stroke-width="4"/>
+<text x="1184" y="892" fill="#000000" font-family="Arial, sans-serif" font-size="18" text-anchor="start">David</text>
+<rect x="1319" y="875" width="28" height="23" fill="#ffffff" stroke="#6741d9" stroke-width="4"/>
+<text x="1361" y="892" fill="#000000" font-family="Arial, sans-serif" font-size="18" text-anchor="start">Bryan</text>
+<rect x="1496" y="875" width="28" height="23" fill="#ffffff" stroke="#2f9e44" stroke-width="4"/>
+<text x="1538" y="892" fill="#000000" font-family="Arial, sans-serif" font-size="18" text-anchor="start">Azzam</text>
+<text x="965" y="948" fill="#000000" font-family="Arial, sans-serif" font-size="15" text-anchor="start">Oval: ROS 2 node</text>
+<text x="1190" y="948" fill="#000000" font-family="Arial, sans-serif" font-size="15" text-anchor="start">Box: ROS 2 topic</text>
+<text x="1415" y="948" fill="#000000" font-family="Arial, sans-serif" font-size="15" text-anchor="start">Dashed: planned</text>
+<ellipse cx="1266" cy="432" rx="114" ry="30" fill="#e7f5ff" stroke="#6741d9" stroke-width="4"/>
+<text x="1266" y="430" fill="#000000" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Demo operator</text>
+<text x="1266" y="447" fill="#000000" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Request yellow_block</text>
+<rect x="1152" y="490" width="230" height="46" fill="#fff3bf" stroke="#1971c2" stroke-width="4" stroke-dasharray="7 5"/>
+<text x="1267" y="518.625" fill="#000000" font-family="Menlo, monospace" font-size="15" text-anchor="middle">/bassinet/pickup_allowed</text>
+<text x="1267" y="554" fill="#000000" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Proposed Bool · fresh safe state</text>
+<text x="969" y="256" fill="#000000" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">visible / covered / unknown</text>
+</svg>
