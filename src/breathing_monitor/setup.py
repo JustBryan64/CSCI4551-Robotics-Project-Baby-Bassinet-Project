@@ -28,6 +28,7 @@ setup(
             'radar_sim = breathing_monitor.radar_sim_node:main',
             'breathing_estimator = breathing_monitor.breathing_estimator_node:main',
             'alert_stub = breathing_monitor.alert_stub_node:main',
+            'face_detection = breathing_monitor.face_detection_node:main',
         ],
     },
 )
