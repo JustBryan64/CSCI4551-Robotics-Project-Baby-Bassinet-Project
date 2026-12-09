@@ -25,9 +25,9 @@ Visualization Manager:
         Reliability Policy: Best Effort
     - Class: rviz_default_plugins/Image
       Enabled: true
-      Name: Camera
+      Name: Crib Camera
       Topic:
-        Value: /camera/image_raw
+        Value: /crib_camera/image_raw
         Reliability Policy: Best Effort
   Enabled: true
   Global Options:

@@ -59,6 +59,13 @@ def generate_launch_description():
                 condition=IfCondition(LaunchConfiguration('gui'))),
         include(turtlebot, 'robot_state_publisher.launch.py', {'use_sim_time': 'true'}.items()),
         include(turtlebot, 'spawn_turtlebot3.launch.py'),
+        Node(
+            package='ros_gz_image',
+            executable='image_bridge',
+            arguments=['/crib_camera/image_raw'],
+            parameters=[{'use_sim_time': True}],
+            output='screen',
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(project / 'launch' / 'arm.launch.py')),
             condition=IfCondition(LaunchConfiguration('arm')),

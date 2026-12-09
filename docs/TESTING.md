@@ -35,7 +35,12 @@ ros2 topic echo /odom --once
 ros2 topic echo /scan --once --field range_min
 ros2 topic echo /imu --once --field angular_velocity
 ros2 topic echo /camera/image_raw --once --field width
+ros2 topic echo /crib_camera/image_raw --once --field width
 ```
+
+The fixed overhead camera publishes on `/crib_camera/image_raw` and should
+report a width of 640. Add `rviz:=true` to a scene and check that the baby's
+face is centered in the **Crib Camera** panel.
 
 The simulator receives drive commands on `/cmd_vel` as
 `geometry_msgs/msg/TwistStamped`. Camera resolution can differ between the
