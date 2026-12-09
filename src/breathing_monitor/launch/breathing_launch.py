@@ -1,9 +1,13 @@
 from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('show_graph', default_value='true'),
         Node(
             package='breathing_monitor',
             executable='radar_sim',
@@ -22,6 +26,7 @@ def generate_launch_description():
         Node(
             package='rqt_graph',
             executable='rqt_graph',
-            name='rqt_graph'
+            name='rqt_graph',
+            condition=IfCondition(LaunchConfiguration('show_graph')),
         ),
     ])

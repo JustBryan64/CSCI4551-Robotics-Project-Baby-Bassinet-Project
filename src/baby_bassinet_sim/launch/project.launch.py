@@ -5,6 +5,7 @@ from launch import LaunchDescription
 from launch.actions import (
     AppendEnvironmentVariable,
     DeclareLaunchArgument,
+    GroupAction,
     IncludeLaunchDescription,
     SetEnvironmentVariable,
 )
@@ -12,6 +13,7 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
@@ -38,6 +40,8 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='false', description='Open RViz'),
         DeclareLaunchArgument('arm', default_value='true',
                               description='Add the OpenMANIPULATOR-X arm beside the crib'),
+        DeclareLaunchArgument('demo', default_value='false',
+                              description='Start sensing and decision nodes with Gazebo'),
         DeclareLaunchArgument('gui_args', default_value='', description='Extra Gazebo GUI arguments'),
         DeclareLaunchArgument(
             'world',
@@ -69,6 +73,19 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(project / 'launch' / 'arm.launch.py')),
             condition=IfCondition(LaunchConfiguration('arm')),
+        ),
+        GroupAction(
+            condition=IfCondition(LaunchConfiguration('demo')),
+            actions=[
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(PathJoinSubstitution([
+                        FindPackageShare('breathing_monitor'), 'launch', 'breathing_launch.py',
+                    ])),
+                    launch_arguments={'show_graph': 'false'}.items(),
+                ),
+                Node(package='breathing_monitor', executable='face_detection', output='screen'),
+                Node(package='breathing_monitor', executable='bassinet_decision', output='screen'),
+            ],
         ),
         Node(
             package='rviz2',

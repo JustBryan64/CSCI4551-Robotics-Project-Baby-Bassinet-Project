@@ -29,6 +29,7 @@ setup(
             'breathing_estimator = breathing_monitor.breathing_estimator_node:main',
             'alert_stub = breathing_monitor.alert_stub_node:main',
             'face_detection = breathing_monitor.face_detection_node:main',
+            'bassinet_decision = breathing_monitor.bassinet_decision_node:main',
         ],
     },
 )

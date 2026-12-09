@@ -1,3 +1,5 @@
+from time import monotonic
+
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32, String
@@ -22,6 +24,7 @@ class BreathingEstimator(Node):
         self.bel_apnea = 0.5
 
         self.window = []
+        self.last_radar_at = None
 
         self.sub = self.create_subscription(
             Float32, '/radar/chest_displacement', self.radar_callback, 10)
@@ -32,9 +35,19 @@ class BreathingEstimator(Node):
         self.get_logger().info('Breathing estimator (Bayes filter) started')
 
     def radar_callback(self, msg):
+        now = monotonic()
+        self.expire_radar_window(now)
+        self.last_radar_at = now
         self.window.append(msg.data)
         if len(self.window) > self.window_size:
             self.window.pop(0)
+
+    def expire_radar_window(self, now):
+        if self.last_radar_at is not None and now - self.last_radar_at >= 0.5:
+            self.window.clear()
+            self.last_radar_at = None
+            self.bel_breathing = 0.5
+            self.bel_apnea = 0.5
 
     def get_measurement(self):
         movement = max(self.window) - min(self.window)
@@ -61,6 +74,7 @@ class BreathingEstimator(Node):
         self.bel_apnea = eta * unnorm_a
 
     def filter_step(self):
+        self.expire_radar_window(monotonic())
         if len(self.window) < self.window_size:
             return
 

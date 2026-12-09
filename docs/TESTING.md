@@ -6,8 +6,6 @@ Run these commands from the repository root.
 ## Reproduce both test scenes
 
 ```bash
-git switch main
-git pull --ff-only origin main
 ./scripts/bassinet build
 ./scripts/bassinet check
 ```
@@ -70,6 +68,38 @@ The radar simulator publishes synthetic chest displacement on
 publishing a status and an apnea probability on `/breathing/apnea_probability`.
 The alert node logs the resulting status. This software demo has no link to the
 Gazebo blanket position; moving the blanket does not change the radar mode.
+
+## Run the shared sprint launch
+
+```bash
+./scripts/bassinet face-visible --engineering demo:=true
+./scripts/bassinet face-covered --engineering demo:=true
+```
+
+Run one scene at a time. Both start Gazebo, the radar and estimator, the
+existing alert stub, the overhead face detector, and the decision node.
+In a second sourced terminal, check both camera topics above and use
+`rqt_graph` to inspect live connections. The face detector uses
+`/crib_camera/image_raw`, the fixed overhead feed.
+
+Run `colcon test --packages-select breathing_monitor` and
+`colcon test-result --verbose` in a sourced workspace for the automated
+decision and radar-expiry checks. To test the decision node with terminal
+publishers, run `ros2 run breathing_monitor bassinet_decision` on its own.
+
+| Topic | Type | Values |
+| --- | --- | --- |
+| `/bassinet/face_covered` | `std_msgs/msg/String` | `visible`, `covered`, `unknown` |
+| `/breathing/status` | `std_msgs/msg/String` | `breathing`, `possible apnea`, `apnea` |
+| `/bassinet/alert` | `std_msgs/msg/String` | `covered face` or `apnea`, once per episode |
+| `/bassinet/pickup_allowed` | `std_msgs/msg/Bool` | True only with fresh `visible` and `breathing` |
+
+Face status expires after 2.0 seconds and breathing status after 2.5 seconds.
+The estimator clears its sample window after a radar gap of 0.5 seconds and
+resumes publishing once its window refills. Permission is sent at 5 Hz and
+on changes. For each pickup request, use a reliable, volatile subscription
+and require the last permission to be true and less than 0.75 seconds old
+by local monotonic receive time. Missing or expired permission blocks pickup.
 
 ## Check performance
 
