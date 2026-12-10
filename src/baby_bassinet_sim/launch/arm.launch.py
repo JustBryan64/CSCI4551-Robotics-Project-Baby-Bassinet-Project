@@ -125,8 +125,8 @@ def launch_setup(context):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument('arm_x', default_value='1.32'),
-        DeclareLaunchArgument('arm_y', default_value='0'),
+        DeclareLaunchArgument('arm_x', default_value='0.8'),
+        DeclareLaunchArgument('arm_y', default_value='-0.5'),
         DeclareLaunchArgument('arm_z', default_value='1.16'),
         DeclareLaunchArgument('arm_yaw', default_value='0'),
         DeclareLaunchArgument('arm_effort', default_value='475',
