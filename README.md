@@ -27,9 +27,21 @@ From the checkout:
 sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-rqt-graph \
   ros-jazzy-gz-ros2-control ros-jazzy-ros2-controllers ros-jazzy-gripper-controllers \
   ros-jazzy-position-controllers ros-jazzy-xacro
-./scripts/bassinet build
-./scripts/bassinet face-visible arm:=true
 ```
+
+To bulid and run the project run the following:
+```
+./scripts/bassinet build
+./scripts/bassinet
+```
+Alternatively: 
+```
+./scripts/bassinet build
+./scripts/bassinet run face-visible
+```
+
+They will function the same. Please note that running either will open the Gazebo simulation and the Button controller secondly. 
+
 
 `./scripts/bassinet build` also builds the arm's description and bringup packages when the submodule is present.
 
@@ -39,8 +51,8 @@ Both scenes come with the repository. Stop the current launch with a single Ctrl
 
 | Scene | What to expect | Command |
 | --- | --- | --- |
-| Face Visible | The blanket is at the foot of the mattress. | `./scripts/bassinet face-visible arm:=true` |
-| Face Covered | The blanket is positioned over the baby's face. | `./scripts/bassinet face-covered arm:=true` |
+| Face Visible | The blanket is at the foot of the mattress. | `./scripts/bassinet run face-visible arm:=true` |
+| Face Covered | The blanket is positioned over the baby's face. | `./scripts/bassinet run face-covered arm:=true` |
 
 Both use the same bedroom, crib, toys, robot, and sensors. Add `rviz:=true` to either launch for RViz or `gui:=false` to run the simulation server alone. In the 3D view, left-drag to pan, Shift + left-drag to orbit, and scroll to zoom.
 
@@ -74,10 +86,6 @@ The pose above is an example. Send all zeros to return the arm home. The gripper
 
 ## Run on a VM or lower-power machine
 
-```
-./scripts/bassinet face-covered --engineering arm:=true
-```
-
 Use `--engineering` with either scene to turn off shadows and viewer anti-aliasing, start with a smaller viewer, and lower the RGB camera to 640 × 360 at 10 Hz. The robot, physics, LiDAR, IMU, and camera stay active. The profile is available to anyone who pulls the repo.
 
 To create both Ubuntu desktop shortcuts, run `./scripts/install-desktop-shortcuts` and choose Allow Launching if Ubuntu prompts. The shortcuts use the engineering profile and point to this checkout. Run the installer again if you move the checkout.
@@ -88,6 +96,7 @@ To create both Ubuntu desktop shortcuts, run `./scripts/install-desktop-shortcut
 ./scripts/bassinet check  # Validate the assets and both worlds
 ./scripts/bassinet radar  # Start the separate radar and estimator demo
 ./scripts/bassinet arm    # Start the arm alone in an empty world
+./scripts/bassinet stop   # Stops the world
 ```
 
 ## Troubleshooting
