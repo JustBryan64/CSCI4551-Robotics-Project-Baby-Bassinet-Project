@@ -16,6 +16,13 @@ Visualization Manager:
       Description Topic:
         Value: /robot_description
         Durability Policy: Transient Local
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: OpenMANIPULATOR-X
+      Description Source: Topic
+      Description Topic:
+        Value: /arm/robot_description
+        Durability Policy: Transient Local
     - Class: rviz_default_plugins/LaserScan
       Enabled: true
       Name: LiDAR

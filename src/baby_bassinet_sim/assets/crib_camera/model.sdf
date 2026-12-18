@@ -3,13 +3,6 @@
   <model name="crib_camera">
     <static>true</static>
     <link name="link">
-      <collision name="camera_collision">
-        <geometry>
-          <box>
-            <size>0.06 0.1 0.04</size>
-          </box>
-        </geometry>
-      </collision>
       <visual name="camera_visual">
         <geometry>
           <box>
