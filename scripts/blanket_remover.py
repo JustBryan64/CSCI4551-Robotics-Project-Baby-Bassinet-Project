@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Blanket remover for the OpenMANIPULATOR-X.
+"""
+Blanket remover for the OpenMANIPULATOR-X.
 
 When the face detector reports a covered face, the arm lifts the blanket off the
 baby and tosses it onto the floor beside the crib.
@@ -8,26 +9,6 @@ baby and tosses it onto the floor beside the crib.
     python3 scripts/blanket_remover.py              # wait for the covered-face alert
     python3 scripts/blanket_remover.py --now        # run the routine immediately
     python3 scripts/blanket_remover.py --dry-run    # plan + safety checks only, arm does not move
-
-Run the world with the face covered first:   ./scripts/bassinet face-covered arm:=true
-
-Trigger: /bassinet/alert == "covered face" (published once per covered episode by
-bassinet_decision_node).  The routine only starts if /bassinet/face_covered still
-reads "covered", so a stale alert never throws a blanket off a visible face.
-
-How it works
-    1. Every arm motion is planned with inverse kinematics (arm_kinematics.py) in
-       world coordinates: hover over the blanket's foot-side edge, descend, grab,
-       lift above the crib rails, swing out over the side, toss.
-    2. The blanket model is STATIC in the world files, so physics cannot move it.
-       The "grab" is simulated: while the gripper holds it, the blanket pose is
-       updated to follow the tool tip (forward kinematics), and after release it
-       is animated along a falling arc onto the floor.  The blanket is held just
-       under the fingers so its collision box does not jam the gripper.
-    3. Before moving, every planned path is checked so no arm link passes below
-       the crib rail height while it is over a rail.
-
-Do not run it while Rock Baby or arm_movement.py is moving the arm.
 """
 import argparse
 import math

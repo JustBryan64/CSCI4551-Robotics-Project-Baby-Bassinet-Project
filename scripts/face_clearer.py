@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Face clearer: find out WHAT is on the baby's face and have the arm remove it.
+"""Face clearer: find out what is on the baby's face and have the arm remove it.
 
     source install/setup.bash
     python3 scripts/face_clearer.py --detect     # just report what is on the face (no arm, no ROS)
@@ -7,32 +7,6 @@
     python3 scripts/face_clearer.py              # watch the nursery and clear the face automatically
     python3 scripts/face_clearer.py --once       # check once, clear if needed, then exit
     python3 scripts/face_clearer.py --force red_ball   # test the arm: push this toy from wherever it is
-
-How it decides
-    The camera check (face_detection_node) only measures skin-coloured pixels in a box,
-    so it can say "covered" but not by what, and a warm-coloured toy such as the tan
-    teddy bear can look like skin and slip past it.  This node therefore asks Gazebo
-    where every known object is (the /world/empty/pose/info topic) and tests whether
-    one is resting on the baby's head:
-        * its footprint overlaps the face, and
-        * its underside is at head height (it sits on the head, it is not falling
-          past it or lying elsewhere in the crib), and
-        * it has not moved for a moment (a toy dropped from above is ignored until
-          it comes to rest).
-    The camera result (/bassinet/face_covered) is logged as a second opinion.  Use
-    --require-vision to act only when the camera agrees as well.
-
-How it removes
-    blanket  static model, physics cannot move it: lifted off, carried over the crib
-             side and tossed on the floor (the routine from blanket_remover.py).
-    toys     real physics bodies: the closed gripper is lowered beside the toy and
-             swept sideways along the mattress, pushing it off the face.  Afterwards
-             the position is checked again and the sweep repeated if it is still there.
-    Everything the arm does is planned with inverse kinematics and checked so no link
-    passes low over a crib rail.
-
-Do not run it while arm_movement.py or the rocker is moving the arm; this node asks
-the rocker (if running) to stop first.
 """
 import argparse
 import math

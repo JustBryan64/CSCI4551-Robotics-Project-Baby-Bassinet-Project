@@ -10,43 +10,6 @@ Bassinet rocker: rocks the crib slowly using a gyro simulation.
 Start and stop from any terminal:
     ros2 topic pub --once /bassinet/rock_cmd std_msgs/msg/String "{data: start}"
     ros2 topic pub --once /bassinet/rock_cmd std_msgs/msg/String "{data: stop}"
-
-WHAT HAPPENS ON "start"
-    1. The crib rocks smoothly and the baby follows. The arm remains at its
-       world_fixed base pose and its joint configuration stays under its controllers.
-    2. The rocking uses a feedback loop built around a gyro:
-
-           gyro reading --add up--> angle estimate --> controller --> motor --> crib moves
-
-       The controller never sees the crib's true angle. It only sees the ESTIMATE that was built
-       from the gyro, like a real device would.
-    3. Gazebo is told the crib's roll angle (set_pose service), and the baby is
-       updated to follow the crib.
-    On "stop" (or on any /bassinet/alert) the rocking fades to level.
-
-WHY THE GYRO IS SIMULATED
-    The crib is a static Gazebo model that is moved by teleporting it, so a Gazebo IMU sensor on it
-    would always read "no rotation". This program therefore plays the part of the sensor, the same
-    way radar_sim_node plays the radar. The measurement is realistic (a constant offset called
-    "bias" plus random noise) so the estimator and controller are real.
-
-HOW THE ESTIMATE IS BUILT
-    * While the crib is at rest the gyro should read zero, so whatever it reads is its bias:
-      the program averages that and subtracts it later ("zero-rate calibration").
-    * While rocking, the gyro rate is added up over time to give the angle. Adding up always
-      drifts a little, so a slow "tilt reference" (like the gravity direction a real IMU senses)
-      gently pulls the estimate back.
-
-TOPICS
-    in   /bassinet/rock_cmd      String    "start" or "stop"
-    in   /bassinet/alert         String    any alert stops the rocking
-    out  /bassinet/gyro          Imu       angular_velocity.x = measured roll rate (rad/s)
-    out  /bassinet/angle         Float64   estimated roll angle (radians)
-    out  /bassinet/angle_true    Float64   actual roll angle (radians), to compare with the estimate
-    out  /bassinet/rock_state    String    idle | positioning | rocking | settling | releasing
-
-blanket_remover.py and face_clearer.py ask this program to stop before they move the arm.
-Do not run arm_movement.py at the same time.
 """
 
 import argparse
