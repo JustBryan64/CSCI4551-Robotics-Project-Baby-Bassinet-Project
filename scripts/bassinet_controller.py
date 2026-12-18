@@ -46,9 +46,7 @@ rclpy.init()
 node = rclpy.create_node("bassinet_button_controls")
 
 alert_publisher = node.create_publisher(
-    String,
-    "/bassinet/manual_alert",
-    10
+    String, "/bassinet/manual_alert", 10
 )
 
 radar_mode_publisher = node.create_publisher(
