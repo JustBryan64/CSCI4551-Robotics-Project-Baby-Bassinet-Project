@@ -9,7 +9,7 @@ This page lists where the code, algorithms, 3D assets, robot models and tools in
 An AI assistant (ChatGPT by OpenAI, GPT-6) was used during this project for the following purposes:
 
 - **Comments and docstrings.** Assisted with writing and improving explanatory comments and docstrings in the source code.
-- **Documentation and reporting.** Assisted with formatting, proofreading, and improving the grammar, spelling, organization, and clarity of project documents, including README.md, SOURCES.md, ASSETS.md and the Project report.
+- **Documentation and reporting.** Assisted with formatting, proofreading, and improving the grammar, spelling, organization, and clarity of project documents, including README.md, SOURCES.md, ASSETS.md, HOWTO.md, and the Project report.
 - **Debugging** Helped investigate errors and suggest potential fixes during development.
 
 ## 2. Algorithms and the code that implements them
