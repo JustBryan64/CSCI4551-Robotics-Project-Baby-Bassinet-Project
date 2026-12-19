@@ -8,11 +8,11 @@ Use Ubuntu 24.04 with ROS 2 Jazzy installed. Gazebo and the control panel need a
 
 OpenMANIPULATOR-X is included in the project source.
 
-If you are using the submission ZIP, extract it and open a terminal in the folder containing `project code/`. Copy the source to a workspace path without spaces:
+If you are using the submission ZIP, extract it and open a terminal in the folder containing `Project Code/`. Copy the source to a workspace path without spaces:
 
 ```bash
 mkdir -p ~/baby_bassinet_ws
-cp -a 'project code/.' ~/baby_bassinet_ws/
+cp -a 'Project Code/CSCI4551-Robotics-Project-Baby-Bassinet-Project-main/.' ~/baby_bassinet_ws/
 cd ~/baby_bassinet_ws
 ```
 
