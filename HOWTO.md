@@ -2,55 +2,53 @@
 
 ## 1. Requirements
 
-Use Ubuntu 24.04 or WSL2 with Ubuntu 24.04 and ROS 2 Jazzy installed.
+Use Ubuntu 24.04 with ROS 2 Jazzy installed. Gazebo and the control panel need a graphical session. On WSL2, use Ubuntu 24.04 with WSLg or another working graphical session.
 
-## 2. Clone the Repository
+## 2. Get the project
 
-Clone the project with its submodules:
+OpenMANIPULATOR-X is included in the project source.
 
+If you are using the submission ZIP, extract it and open a terminal in the folder containing `project code/`. Copy the source to a workspace path without spaces:
+
+```bash
+mkdir -p ~/baby_bassinet_ws
+cp -a 'project code/.' ~/baby_bassinet_ws/
+cd ~/baby_bassinet_ws
 ```
-git clone --recurse-submodules https://github.com/JustBryan64/CSCI4551-Robotics-Project-Baby-Bassinet-Project.git
+
+If you are getting the code from GitHub, use a regular clone:
+
+```bash
+git clone https://github.com/JustBryan64/CSCI4551-Robotics-Project-Baby-Bassinet-Project.git
 cd CSCI4551-Robotics-Project-Baby-Bassinet-Project
 ```
 
-## 3. Install Dependencies
+## 3. Install dependencies
 
-```
-sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-rqt-graph \
-  ros-jazzy-gz-ros2-control ros-jazzy-ros2-controllers ros-jazzy-gripper-controllers \
-  ros-jazzy-position-controllers ros-jazzy-xacro
+```bash
+sudo apt update
+sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo \
+  ros-jazzy-rviz2 ros-jazzy-rqt-graph ros-jazzy-gz-ros2-control \
+  ros-jazzy-ros2-controllers ros-jazzy-gripper-controllers \
+  ros-jazzy-position-controllers ros-jazzy-xacro ros-jazzy-ros2controlcli \
+  python3-tk python3-numpy
 ```
 
-## 4. Build the Project
+The launcher uses the ROS control CLI to check the arm controllers, Tk opens the control panel, and NumPy is used by the face detector.
 
-```
+## 4. Build and run
+
+From the workspace, run:
+
+```bash
+source /opt/ros/jazzy/setup.bash
 ./scripts/bassinet build
-```
-
-## 5. Run the Project
-
-There are two ways to run the project:
-
-**Default launch:**
-
-```
-./scripts/bassinet
-```
-
-**Specific scene launch:**
-
-```
+./scripts/bassinet check
 ./scripts/bassinet run face-visible
 ```
 
+The blanket starts away from the face. Wait for the control panel to open. To try the covered-face scene, stop the current run with **Ctrl+C**, wait for the terminal prompt, and run:
 
-## 6. Test Scenes
-
-The project includes two Gazebo scenes:
-
-| Scene | Description | Command |
-|---|---|---|
-| Face Visible | Blanket is at the foot of the mattress. | `./scripts/bassinet run face-visible arm:=true` |
-| Face Covered | Blanket is positioned over the baby's face. | `./scripts/bassinet run face-covered arm:=true` |
-
-Stop the current simulation with **Ctrl+C** and wait for the terminal prompt before starting another scene.
+```bash
+./scripts/bassinet run face-covered
+```
