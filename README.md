@@ -29,7 +29,7 @@ sudo apt install ros-dev-tools ros-jazzy-ros-gz ros-jazzy-turtlebot3-gazebo ros-
   ros-jazzy-position-controllers ros-jazzy-xacro
 ```
 
-To bulid and run the project run the following:
+To bulid and run the project:
 ```
 ./scripts/bassinet build
 ./scripts/bassinet
@@ -40,8 +40,7 @@ Alternatively:
 ./scripts/bassinet run face-visible
 ```
 
-They will function the same. Please note that running either will open the Gazebo simulation and the Button controller secondly. 
-
+They function the same. `run` starts Gazebo with the sensing and decision nodes (`demo:=true`), then the crib rocker, and last opens the control panel (Rock Baby, Alert Monitor, Drop Next Object, Stop Breathing, Clear Alert) once the arm controllers are active.
 
 `./scripts/bassinet build` also builds the arm's description and bringup packages when the submodule is present.
 
@@ -83,6 +82,19 @@ ros2 topic pub --once /arm/arm_controller/joint_trajectory trajectory_msgs/msg/J
 ```
 
 The pose above is an example. Send all zeros to return the arm home. The gripper uses the `/arm/gripper_controller/gripper_cmd` action.
+
+## Python programs
+
+These programs are in `scripts/`. `./scripts/bassinet run` already starts the rocker and the control panel. Run the others from a second terminal after `source install/setup.bash`.
+
+| Program | What it does | Run on its own |
+| --- | --- | --- |
+| `bassinet_controller.py` | Control panel with the buttons above | `python3 scripts/bassinet_controller.py` |
+| `bassinet_rocker.py` | Rocks the crib slowly while the arm holds the side rail | `python3 scripts/bassinet_rocker.py` (add `--dry-run` to only plan), then `ros2 topic pub --once /bassinet/rock_cmd std_msgs/msg/String "{data: start}"` |
+| `blanket_remover.py` | Lifts the blanket off the baby's face and tosses it to the floor | `python3 scripts/blanket_remover.py` (`--now` to run at once, `--dry-run` to only plan) |
+| `face_clearer.py` | Finds out which object is on the face and clears it | `python3 scripts/face_clearer.py --detect` or `--dry-run` or `--once` |
+| `arm_movement.py` | Keyboard jogging of the arm tip (w/a/s/d, r/f, q/e, o/c) | `python3 scripts/arm_movement.py` |
+| `arm_kinematics.py` | Forward and inverse kinematics, with a self-test | `python3 scripts/arm_kinematics.py` |
 
 ## Run on a VM or lower-power machine
 
